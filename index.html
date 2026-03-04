@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<!-- VERY IMPORTANT FOR MOBILE -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Chess</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+font-family:Arial;
+background:#1b1435;
+color:white;
+overflow-x:hidden;
+}
+
+/* container */
+
+.container{
+padding:20px;
+max-width:500px;
+margin:auto;
+}
+
+/* titles */
+
+h1,h2{
+text-align:center;
+}
+
+/* cards */
+
+.card{
+background:#2f2478;
+padding:20px;
+border-radius:15px;
+margin-top:15px;
+text-align:center;
+box-shadow:0 4px 10px rgba(0,0,0,0.4);
+}
+
+/* buttons */
+
+button{
+width:100%;
+padding:14px;
+border:none;
+border-radius:10px;
+background:#6c63ff;
+color:white;
+font-size:16px;
+margin-top:10px;
+cursor:pointer;
+}
+
+button:hover{
+opacity:0.9;
+}
+
+/* leaderboard */
+
+.player{
+background:#2f2478;
+padding:15px;
+border-radius:10px;
+margin-top:10px;
+}
+
+/* hide pages */
+
+.hidden{
+display:none;
+}
+
+/* chess board */
+
+.board{
+margin-top:20px;
+width:100%;
+max-width:420px;
+aspect-ratio:1;
+background:white;
+margin-left:auto;
+margin-right:auto;
+border-radius:10px;
+overflow:hidden;
+}
+
+/* mobile bottom nav */
+
+.nav{
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+background:#241a54;
+display:flex;
+justify-content:space-around;
+padding:12px;
+}
+
+.nav button{
+background:none;
+border:none;
+color:white;
+font-size:16px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HOME PAGE -->
+
+<div id="home" class="container">
+
+<h1>Smart Chess</h1>
+
+<div class="card">
+
+<h3>Play vs Robot</h3>
+
+<button onclick="openPlay()">Play</button>
+
+</div>
+
+<div class="card">
+
+<h3>Leaderboard</h3>
+
+<button onclick="openScore()">Score</button>
+
+</div>
+
+</div>
+
+<!-- PLAY PAGE -->
+
+<div id="play" class="container hidden">
+
+<h2>Select Difficulty</h2>
+
+<div class="card">
+
+<h3>Easy</h3>
+<button onclick="startGame()">Start Game</button>
+
+</div>
+
+<div class="card">
+
+<h3>Medium</h3>
+<button onclick="startGame()">Start Game</button>
+
+</div>
+
+<div class="card">
+
+<h3>Hard</h3>
+<button onclick="startGame()">Start Game</button>
+
+</div>
+
+<button onclick="openHome()">Back</button>
+
+</div>
+
+<!-- GAME PAGE -->
+
+<div id="game" class="container hidden">
+
+<h2>Chess Game</h2>
+
+<!-- IMPORTANT BOARD AREA -->
+<div id="board" class="board"></div>
+
+<button onclick="openHome()">Exit Game</button>
+
+</div>
+
+<!-- SCORE PAGE -->
+
+<div id="score" class="container hidden">
+
+<h2>Leaderboard</h2>
+
+<div class="player">🥇 Player 1 - 1300</div>
+<div class="player">🥈 Player 2 - 1290</div>
+<div class="player">🥉 Player 3 - 1285</div>
+
+<button onclick="openHome()">Back</button>
+
+</div>
+
+<!-- BOTTOM NAVIGATION -->
+
+<div class="nav">
+
+<button onclick="openHome()">Home</button>
+
+<button onclick="openPlay()">Play</button>
+
+<button onclick="openScore()">Score</button>
+
+</div>
+
+<script>
+
+/* PAGE SWITCHING */
+
+function hideAll(){
+
+document.getElementById("home").classList.add("hidden")
+document.getElementById("play").classList.add("hidden")
+document.getElementById("game").classList.add("hidden")
+document.getElementById("score").classList.add("hidden")
+
+}
+
+/* HOME */
+
+function openHome(){
+
+hideAll()
+
+document.getElementById("home").classList.remove("hidden")
+
+}
+
+/* PLAY */
+
+function openPlay(){
+
+hideAll()
+
+document.getElementById("play").classList.remove("hidden")
+
+}
+
+/* SCORE */
+
+function openScore(){
+
+hideAll()
+
+document.getElementById("score").classList.remove("hidden")
+
+}
+
+/* GAME */
+
+function startGame(){
+
+hideAll()
+
+document.getElementById("game").classList.remove("hidden")
+
+}
+
+</script>
+
+</body>
+
+</html>
